@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Candidate Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="header">
+      <a class="brand" href="/">
+        <span class="brand-mark">J</span>
+        <span>JobAppTracker</span>
+      </a>
+      <form method="post" action="/auth/logout">
+        <button type="submit">Logout</button>
+      </form>
+    </header>
+
+    <section class="hero-card card">
+      <p class="eyebrow">Candidate dashboard</p>
+      <h1>Your job search at a glance</h1>
+      <p class="page-copy">From here you can add applications, update statuses, and keep track of the companies you're interviewing with.</p>
+    </section>
+
+    <section class="grid-two">
+      <article class="card">
+        <p class="eyebrow">Applications</p>
+        <h2>Active applications</h2>
+        <p>Review the status of your most recent job submissions and follow up on interviews.</p>
+        <a class="secondary-link" href="/applications">View all applications</a>
+      </article>
+      <article class="card">
+        <p class="eyebrow">Actions</p>
+        <h2>Search open jobs</h2>
+        <p>Browse current employer listings and turn a job into a tracked application.</p>
+        <a class="secondary-link" href="/jobs">Browse jobs</a>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employer Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="header">
+      <a class="brand" href="/">
+        <span class="brand-mark">J</span>
+        <span>JobAppTracker</span>
+      </a>
+      <form method="post" action="/auth/logout">
+        <button type="submit">Logout</button>
+      </form>
+    </header>
+
+    <section class="hero-card card">
+      <p class="eyebrow">Employer dashboard</p>
+      <h1>Manage your job listings and candidates</h1>
+      <p class="page-copy">Post roles, review applicant activity, and keep hiring progress in one organized dashboard.</p>
+    </section>
+
+    <section class="grid-two">
+      <article class="card">
+        <p class="eyebrow">Job listings</p>
+        <h2>Current openings</h2>
+        <p>Create and manage active job posts that candidates can apply to.</p>
+        <a class="secondary-link" href="/listings">View all listings</a>
+      </article>
+      <article class="card">
+        <p class="eyebrow">Publish</p>
+        <h2>New role</h2>
+        <p>Post a new job opening and keep your hiring pipeline up to date.</p>
+        <a class="secondary-link" href="/listings/new">Post a listing</a>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

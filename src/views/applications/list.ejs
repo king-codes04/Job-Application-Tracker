@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Applications</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="header">
+      <a class="brand" href="/dashboard">
+        <span class="brand-mark">J</span>
+        <span>JobAppTracker</span>
+      </a>
+      <nav class="header-nav">
+        <a class="secondary-link" href="/applications/new">New application</a>
+        <form class="inline-form" method="post" action="/auth/logout">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <button type="submit">Logout</button>
+        </form>
+      </nav>
+    </header>
+
+    <section class="hero-card card">
+      <p class="eyebrow">Applications</p>
+      <h1>All tracked applications</h1>
+      <p class="page-copy">Manage what you applied to and update status as your job search moves forward.</p>
+    </section>
+
+    <section class="app-table card">
+      <% if (applications.length === 0) { %>
+        <p class="page-copy">You don't have any applications yet. Add one to start tracking your job search.</p>
+      <% } else { %>
+        <div class="table-header">
+          <span>Company</span>
+          <span>Role</span>
+          <span>Status</span>
+          <span>Date</span>
+          <span>Actions</span>
+        </div>
+        <% applications.forEach(app => { %>
+          <div class="table-row">
+            <span><%= app.company %></span>
+            <span><%= app.position || '-' %></span>
+            <span>
+              <span class="status-badge status-<%= (app.status || 'unknown').toLowerCase().replace(/\s+/g, '-') %>"><%= app.status || 'Unknown' %></span>
+            </span>
+            <span><%= app.applied_date ? app.applied_date.toISOString().slice(0, 10) : '-' %></span>
+            <span class="row-actions">
+              <a class="secondary-link" href="/applications/<%= app.id %>/edit">Edit</a>
+              <form class="inline-form" method="post" action="/applications/<%= app.id %>/delete">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <button type="submit" class="ghost-button">Delete</button>
+              </form>
+            </span>
+          </div>
+        <% }) %>
+      <% } %>
+    </section>
+  </main>
+</body>
+</html>

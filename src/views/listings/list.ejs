@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Job Listings</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="header">
+      <a class="brand" href="/dashboard">
+        <span class="brand-mark">J</span>
+        <span>JobAppTracker</span>
+      </a>
+      <nav class="header-nav">
+        <a class="secondary-link" href="/listings/new">New listing</a>
+        <form class="inline-form" method="post" action="/auth/logout">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <button type="submit">Logout</button>
+        </form>
+      </nav>
+    </header>
+
+    <section class="hero-card card">
+      <p class="eyebrow">Job listings</p>
+      <h1>Your open roles</h1>
+      <p class="page-copy">Manage your posted jobs and update status when roles are filled or paused.</p>
+    </section>
+
+    <section class="app-table card">
+      <% if (listings.length === 0) { %>
+        <p class="page-copy">No listings yet. Create one to begin sharing your open roles.</p>
+      <% } else { %>
+        <div class="table-header">
+          <span>Title</span>
+          <span>Location</span>
+          <span>Status</span>
+          <span>Posted</span>
+          <span>Actions</span>
+        </div>
+        <% listings.forEach(listing => { %>
+          <div class="table-row">
+            <span><%= listing.title %></span>
+            <span><%= listing.location || 'Remote' %></span>
+            <span><span class="status-badge status-<%= (listing.status || 'open').toLowerCase().replace(/\s+/g, '-') %>"><%= listing.status %></span></span>
+            <span><%= listing.posted_date ? listing.posted_date.toISOString().slice(0, 10) : '-' %></span>
+            <span class="row-actions">
+              <a class="secondary-link" href="/listings/<%= listing.id %>/applicants">Applicants</a>
+              <a class="secondary-link" href="/listings/<%= listing.id %>/edit">Edit</a>
+              <form class="inline-form" method="post" action="/listings/<%= listing.id %>/delete">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <button type="submit" class="ghost-button">Delete</button>
+              </form>
+            </span>
+          </div>
+        <% }) %>
+      <% } %>
+    </section>
+  </main>
+</body>
+</html>

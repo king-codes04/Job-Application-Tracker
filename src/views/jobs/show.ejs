@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= listing.title %> - Job details</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="header">
+      <a class="brand" href="/jobs">
+        <span class="brand-mark">J</span>
+        <span>JobAppTracker</span>
+      </a>
+      <nav class="header-nav">
+        <a class="secondary-link" href="/jobs">Back to listings</a>
+        <form class="inline-form" method="post" action="/auth/logout">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <button type="submit">Logout</button>
+        </form>
+      </nav>
+    </header>
+
+    <section class="hero-card card">
+      <p class="eyebrow">Job details</p>
+      <h1><%= listing.title %></h1>
+      <p class="page-copy"><%= listing.employer_name || 'Employer' %> - <%= listing.location || 'Remote / unspecified' %></p>
+    </section>
+
+    <section class="card">
+      <div class="listing-meta">
+        <p><strong>Status:</strong> <span class="status-badge status-<%= (listing.status || 'open').toLowerCase().replace(/\s+/g, '-') %>"><%= listing.status %></span></p>
+        <p><strong>Posted:</strong> <%= listing.posted_date ? listing.posted_date.toISOString().slice(0, 10) : 'N/A' %></p>
+        <p><strong>Deadline:</strong> <%= listing.application_deadline ? listing.application_deadline.toISOString().slice(0, 10) : 'Open until filled' %></p>
+      </div>
+      <div class="listing-body">
+        <p><%= listing.description || 'No description provided.' %></p>
+        <% if (listing.link) { %>
+          <p><strong>Apply at:</strong> <a href="<%= listing.link %>" target="_blank" rel="noopener noreferrer"><%= listing.link %></a></p>
+        <% } %>
+      </div>
+      <% if (isCandidate) { %>
+        <div class="action-group">
+          <a class="secondary-link" href="/applications/new?listingId=<%= listing.id %>">Track this role</a>
+        </div>
+      <% } %>
+    </section>
+  </main>
+</body>
+</html>

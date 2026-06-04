@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employer Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="header">
+      <a class="brand" href="/dashboard">
+        <span class="brand-mark">J</span>
+        <span>JobAppTracker</span>
+      </a>
+      <nav class="header-nav">
+        <a class="secondary-link" href="/listings">My listings</a>
+        <a class="secondary-link" href="/listings/new">Post role</a>
+        <form class="inline-form" method="post" action="/auth/logout">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <button type="submit">Logout</button>
+        </form>
+      </nav>
+    </header>
+
+    <section class="hero-card card">
+      <p class="eyebrow">Employer dashboard</p>
+      <h1>Welcome back, <%= user.companyName || user.email %></h1>
+      <p class="page-copy">Manage hiring activity, track live job postings, and keep your hiring funnel updated from one place.</p>
+    </section>
+
+    <section class="grid-four">
+      <article class="card summary-card">
+        <p class="eyebrow">Active listings</p>
+        <h2><%= counts.total || 0 %></h2>
+        <p class="page-copy">Total job listings created</p>
+      </article>
+      <article class="card summary-card">
+        <p class="eyebrow">Open roles</p>
+        <h2><%= counts.status.open || 0 %></h2>
+        <p class="page-copy">Listings currently accepting applications</p>
+      </article>
+      <article class="card summary-card">
+        <p class="eyebrow">Paused</p>
+        <h2><%= counts.status.paused || 0 %></h2>
+        <p class="page-copy">Listings temporarily paused</p>
+      </article>
+      <article class="card summary-card">
+        <p class="eyebrow">Closed</p>
+        <h2><%= counts.status.closed || 0 %></h2>
+        <p class="page-copy">Listings marked filled or closed</p>
+      </article>
+    </section>
+
+    <section class="grid-two">
+      <article class="card">
+        <p class="eyebrow">Post a new role</p>
+        <h2>Hire smarter</h2>
+        <p class="page-copy">Publish a listing and keep candidate flow organized for your team.</p>
+        <a class="secondary-link" href="/listings/new">Post job</a>
+      </article>
+      <article class="card">
+        <p class="eyebrow">Open listings</p>
+        <h2>Review your pipeline</h2>
+        <p class="page-copy">Update live roles and close positions when you've found the right candidate.</p>
+        <a class="secondary-link" href="/listings">Manage listings</a>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

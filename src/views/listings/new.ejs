@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Listing</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="header">
+      <a class="brand" href="/listings">
+        <span class="brand-mark">J</span>
+        <span>JobAppTracker</span>
+      </a>
+      <nav class="header-nav">
+        <a class="secondary-link" href="/listings">Back to listings</a>
+        <form class="inline-form" method="post" action="/auth/logout">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <button type="submit">Logout</button>
+        </form>
+      </nav>
+    </header>
+
+    <section class="form-shell">
+      <div class="form-card card">
+        <p class="eyebrow">New job listing</p>
+        <h1>Publish a new role</h1>
+        <% if (errors && errors.length) { %>
+          <div class="error-banner">
+            <ul>
+              <% errors.forEach(error => { %>
+                <li><%= error %></li>
+              <% }) %>
+            </ul>
+          </div>
+        <% } %>
+        <form method="post" action="/listings">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <div class="form-group">
+            <label for="title">Job title</label>
+            <input id="title" name="title" required value="<%= listing.title || '' %>">
+          </div>
+          <div class="form-group">
+            <label for="description">Description</label>
+            <textarea id="description" name="description" rows="5"><%= listing.description || '' %></textarea>
+          </div>
+          <div class="form-group">
+            <label for="location">Location</label>
+            <input id="location" name="location" value="<%= listing.location || '' %>">
+          </div>
+          <div class="form-group">
+            <label for="status">Status</label>
+            <select id="status" name="status">
+              <% statusOptions.forEach(option => { %>
+                <option value="<%= option %>" <%= (listing.status || 'open') === option ? 'selected' : '' %>><%= option %></option>
+              <% }) %>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="posted_date">Posted date</label>
+            <input id="posted_date" type="date" name="posted_date" value="<%= listing.posted_date ? listing.posted_date.toString().slice(0, 10) : '' %>">
+          </div>
+          <div class="form-group">
+            <label for="application_deadline">Deadline</label>
+            <input id="application_deadline" type="date" name="application_deadline" value="<%= listing.application_deadline ? (listing.application_deadline.toISOString ? listing.application_deadline.toISOString().slice(0, 10) : listing.application_deadline) : '' %>">
+          </div>
+          <div class="form-group">
+            <label for="link">Application link</label>
+            <input id="link" name="link" type="url" value="<%= listing.link || '' %>">
+          </div>
+          <div class="action-group">
+            <button type="submit">Publish listing</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

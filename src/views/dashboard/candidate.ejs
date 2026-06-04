@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Candidate Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="header">
+      <a class="brand" href="/dashboard">
+        <span class="brand-mark">J</span>
+        <span>JobAppTracker</span>
+      </a>
+      <nav class="header-nav">
+        <a class="secondary-link" href="/jobs">Browse jobs</a>
+        <a class="secondary-link" href="/applications">My applications</a>
+        <form class="inline-form" method="post" action="/auth/logout">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <button type="submit">Logout</button>
+        </form>
+      </nav>
+    </header>
+
+    <section class="hero-card card">
+      <p class="eyebrow">Candidate dashboard</p>
+      <h1>Welcome back, <%= user.email %></h1>
+      <p class="page-copy">Your job search summary is here. Track interview stages, open roles, and recent activity from one dashboard.</p>
+    </section>
+
+    <section class="grid-four">
+      <article class="card summary-card">
+        <p class="eyebrow">Applications</p>
+        <h2><%= counts.total || 0 %></h2>
+        <p class="page-copy">Total tracked applications</p>
+      </article>
+      <article class="card summary-card">
+        <p class="eyebrow">Interviewing</p>
+        <h2><%= counts.status.interviewing || 0 %></h2>
+        <p class="page-copy">Applications currently in interview stage</p>
+      </article>
+      <article class="card summary-card">
+        <p class="eyebrow">Offers</p>
+        <h2><%= counts.status.offer || 0 %></h2>
+        <p class="page-copy">Offers received so far</p>
+      </article>
+      <article class="card summary-card">
+        <p class="eyebrow">Rejected</p>
+        <h2><%= counts.status.rejected || 0 %></h2>
+        <p class="page-copy">Applications that were rejected</p>
+      </article>
+    </section>
+
+    <section class="grid-two">
+      <article class="card">
+        <p class="eyebrow">Actions</p>
+        <h2>Keep your search moving</h2>
+        <p class="page-copy">Browse jobs and add applications as you discover new opportunities.</p>
+        <a class="secondary-link" href="/jobs">Browse jobs</a>
+      </article>
+      <article class="card">
+        <p class="eyebrow">Track progress</p>
+        <h2>Manage applications</h2>
+        <p class="page-copy">Update status, review links, and keep notes for every role.</p>
+        <a class="secondary-link" href="/applications">View applications</a>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

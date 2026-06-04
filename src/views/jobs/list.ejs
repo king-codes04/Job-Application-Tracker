@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Browse Jobs</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="header">
+      <a class="brand" href="/dashboard">
+        <span class="brand-mark">J</span>
+        <span>JobAppTracker</span>
+      </a>
+      <nav class="header-nav">
+        <a class="secondary-link" href="/applications">My applications</a>
+        <form class="inline-form" method="post" action="/auth/logout">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <button type="submit">Logout</button>
+        </form>
+      </nav>
+    </header>
+
+    <section class="hero-card card">
+      <p class="eyebrow">Open roles</p>
+      <h1>Browse current job listings</h1>
+      <p class="page-copy">See active roles posted by employers and apply to the jobs that match your goals.</p>
+    </section>
+
+    <section class="app-table card">
+      <% if (listings.length === 0) { %>
+        <p class="page-copy">There are no open listings available right now.</p>
+      <% } else { %>
+        <div class="table-header">
+          <span>Title</span>
+          <span>Company</span>
+          <span>Location</span>
+          <span>Deadline</span>
+          <span>Actions</span>
+        </div>
+        <% listings.forEach(listing => { %>
+          <div class="table-row">
+            <span><%= listing.title %></span>
+            <span><%= listing.employer_name || 'Unknown' %></span>
+            <span><%= listing.location || '-' %></span>
+            <span><%= listing.application_deadline ? listing.application_deadline.toISOString().slice(0, 10) : '-' %></span>
+            <span class="row-actions">
+              <a class="secondary-link" href="/jobs/<%= listing.id %>">View</a>
+            </span>
+          </div>
+        <% }) %>
+      <% } %>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "watch": ["src"],
+  "ext": "js,ejs,json,css,html",
+  "ignore": [
+    "migrations/*",
+    "scripts/*",
+    "node_modules/*",
+    "public/*",
+    ".git/*"
+  ],
+  "delay": "250ms"
+}

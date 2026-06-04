@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Applicants</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="header">
+      <a class="brand" href="/listings">
+        <span class="brand-mark">J</span>
+        <span>JobAppTracker</span>
+      </a>
+      <nav class="header-nav">
+        <a class="secondary-link" href="/listings">Back to listings</a>
+        <form class="inline-form" method="post" action="/auth/logout">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <button type="submit">Logout</button>
+        </form>
+      </nav>
+    </header>
+
+    <section class="hero-card card">
+      <p class="eyebrow">Applicants</p>
+      <h1><%= listing.title %></h1>
+      <p class="page-copy">Review candidates who tracked this role and update their application status.</p>
+    </section>
+
+    <section class="app-table card">
+      <% if (applications.length === 0) { %>
+        <p class="page-copy">No candidates have tracked this role yet.</p>
+      <% } else { %>
+        <div class="table-header applicants-table">
+          <span>Candidate</span>
+          <span>Role</span>
+          <span>Status</span>
+          <span>Updated</span>
+          <span>Decision</span>
+        </div>
+        <% applications.forEach(app => { %>
+          <div class="table-row applicants-table">
+            <span><%= app.candidate_email %></span>
+            <span><%= app.position || listing.title %></span>
+            <span>
+              <span class="status-badge status-<%= (app.status || 'unknown').toLowerCase().replace(/\s+/g, '-') %>"><%= app.status || 'Unknown' %></span>
+            </span>
+            <span><%= app.updated_at ? app.updated_at.toISOString().slice(0, 10) : '-' %></span>
+            <span class="row-actions">
+              <form class="inline-form" method="post" action="/listings/<%= listing.id %>/applicants/<%= app.id %>/status">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <input type="hidden" name="status" value="interviewing">
+                <button type="submit" class="ghost-button">Interview</button>
+              </form>
+              <form class="inline-form" method="post" action="/listings/<%= listing.id %>/applicants/<%= app.id %>/status">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <input type="hidden" name="status" value="offer">
+                <button type="submit" class="ghost-button">Accept</button>
+              </form>
+              <form class="inline-form" method="post" action="/listings/<%= listing.id %>/applicants/<%= app.id %>/status">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <input type="hidden" name="status" value="rejected">
+                <button type="submit" class="ghost-button">Reject</button>
+              </form>
+            </span>
+          </div>
+        <% }) %>
+      <% } %>
+    </section>
+  </main>
+</body>
+</html>

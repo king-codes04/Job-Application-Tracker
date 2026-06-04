@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Application</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="header">
+      <a class="brand" href="/applications">
+        <span class="brand-mark">J</span>
+        <span>JobAppTracker</span>
+      </a>
+      <nav class="header-nav">
+        <a class="secondary-link" href="/applications">Back to list</a>
+        <form class="inline-form" method="post" action="/auth/logout">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <button type="submit">Logout</button>
+        </form>
+      </nav>
+    </header>
+
+    <section class="form-shell">
+      <div class="form-card card">
+        <p class="eyebrow">New application</p>
+        <h1>Add a new job application</h1>
+        <% if (errors && errors.length) { %>
+          <div class="error-banner">
+            <ul>
+              <% errors.forEach(error => { %>
+                <li><%= error %></li>
+              <% }) %>
+            </ul>
+          </div>
+        <% } %>
+        <form method="post" action="/applications">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <% if (application && application.job_listing_id) { %>
+            <input type="hidden" name="job_listing_id" value="<%= application.job_listing_id %>">
+          <% } %>
+          <div class="form-group">
+            <label for="company">Company</label>
+            <input id="company" name="company" required value="<%= application.company || '' %>">
+          </div>
+          <div class="form-group">
+            <label for="position">Position</label>
+            <input id="position" name="position" value="<%= application.position || '' %>">
+          </div>
+          <div class="form-group">
+            <label for="status">Status</label>
+            <select id="status" name="status">
+              <% statusOptions.forEach(option => { %>
+                <option value="<%= option %>" <%= (application.status || 'applied') === option ? 'selected' : '' %>><%= option %></option>
+              <% }) %>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="applied_date">Application date</label>
+            <input id="applied_date" name="applied_date" type="date" value="<%= application.applied_date || '' %>">
+          </div>
+          <div class="form-group">
+            <label for="location">Location</label>
+            <input id="location" name="location" value="<%= application.location || '' %>">
+          </div>
+          <div class="form-group">
+            <label for="link">Link</label>
+            <input id="link" name="link" type="url" value="<%= application.link || '' %>">
+          </div>
+          <div class="form-group">
+            <label for="notes">Notes</label>
+            <textarea id="notes" name="notes" rows="5"><%= application.notes || '' %></textarea>
+          </div>
+          <div class="action-group">
+            <button type="submit">Save application</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employer Registration</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="header">
+      <a class="brand" href="/">
+        <span class="brand-mark">J</span>
+        <span>JobAppTracker</span>
+      </a>
+      <a class="secondary-link" href="/auth/register/candidate">Candidate sign-up</a>
+    </header>
+
+    <section class="form-shell">
+      <div class="form-card card">
+        <p class="eyebrow">Employer account</p>
+        <h1>List jobs and manage your hiring pipeline</h1>
+        <p class="page-copy">Register your company to post openings and keep talent sourcing organized in one central place.</p>
+
+        <form method="post" action="/auth/register/employer">
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input id="email" type="email" name="email" required>
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input id="password" type="password" name="password" required>
+          </div>
+          <div class="form-group">
+            <label for="companyName">Company Name</label>
+            <input id="companyName" type="text" name="companyName" required>
+          </div>
+          <div class="action-group">
+            <button type="submit">Register Company</button>
+            <a class="secondary-link" href="/auth/login">Already have an account?</a>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

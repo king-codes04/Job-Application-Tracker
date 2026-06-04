@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Candidate Registration</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="header">
+      <a class="brand" href="/">
+        <span class="brand-mark">J</span>
+        <span>JobAppTracker</span>
+      </a>
+      <a class="secondary-link" href="/auth/register/employer">Employer sign-up</a>
+    </header>
+
+    <section class="form-shell">
+      <div class="form-card card">
+        <p class="eyebrow">Candidate account</p>
+        <h1>Create your job search workspace</h1>
+        <p class="page-copy">Register as a candidate to start tracking applications, managing interview stages, and keeping notes for every company.</p>
+        <% if (errors && errors.length) { %>
+          <div class="error-banner">
+            <ul>
+              <% errors.forEach(error => { %>
+                <li><%= error %></li>
+              <% }) %>
+            </ul>
+          </div>
+        <% } %>
+        <form method="post" action="/auth/register/candidate">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input id="email" type="email" name="email" required value="<%= formData.email || '' %>">
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input id="password" type="password" name="password" required>
+          </div>
+          <div class="action-group">
+            <button type="submit">Register as Candidate</button>
+            <a class="secondary-link" href="/auth/login">Already have an account?</a>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
